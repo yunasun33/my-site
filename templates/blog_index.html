@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>{{ config.site_title }} | {{ config.site_desc }}</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <h1 class="site-title">{{ config.site_title }}</h1>
+      <p class="site-desc">{{ config.site_desc }}</p>
+      <ul class="nav-menu">
+        <li><a href="./index.html">Home</a></li>
+        {% if posts %}
+        <li><a href="./blog/{{ posts[0].filename }}">Latest</a></li>
+        {% endif %}
+        <li><a href="javascript:void(0)" onclick="toggleGate()">Secret</a></li>
+      </ul>
+
+      <div id="secretGate" class="secret-gate">
+        <form onsubmit="checkPassphrase(event)" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="password" id="passInput" placeholder="合言葉を入力">
+          <button type="submit" class="btn">ENTER</button>
+        </form>
+        <div id="gateError" class="error-msg"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="box">
+        <h2 class="box-title">RECENT POSTS</h2>
+        {% for post in posts %}
+        <article class="article-item">
+          <div class="article-date">{{ post.date }}</div>
+          <h3 class="article-title"><a href="./blog/{{ post.filename }}">{{ post.title }}</a></h3>
+          <p style="font-size:0.9rem; color:var(--text-sub);">{{ post.summary }}</p>
+        </article>
+        {% endfor %}
+      </section>
+
+      <section class="box">
+        <h2 class="box-title">ABOUT</h2>
+        <p style="font-size:0.9rem;">
+          管理人の日常や好きなものをマイペースに書き留めている個人ブログです。<br>
+          検索エンジン避けのため、URLのSNS等への直接掲載はご遠慮ください。
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">&copy; {{ config.site_title }}</footer>
+  </div>
+  <script src="./js/gate.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+site_title: "MONOLOGUE"
+site_desc: "日々の記録、カフェ巡り、読書メモなどの個人ブログ"
+secret_title: "PRIVATE ARCHIVE"
+secret_desc: "個人趣味・二次創作夢小説サイト"
+passphrase: "イナズマ"
+default_last_name: "柊"
+default_first_name: "凪咲"
+gas_api_url: ""

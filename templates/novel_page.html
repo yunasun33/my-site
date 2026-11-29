@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>{{ novel.title }} | {{ config.secret_title }}</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="novel-header">
+      <div class="article-date">{{ novel.date }} / {{ novel.category }}（約{{ "{:,}".format(novel.char_count) }}字・読了目安 約{{ novel.read_minutes }}分）</div>
+      <h1 id="novelTitle" class="novel-title">{{ novel.title }}</h1>
+    </header>
+
+    <div id="novelBody" class="novel-body">{{ novel.body_html | safe }}</div>
+
+    {% if novel.afterword_html %}
+    <aside class="afterword-box">
+      <div style="font-weight:bold; margin-bottom:6px; color:var(--text-main);">あとがき</div>
+      {{ novel.afterword_html | safe }}
+    </aside>
+    {% endif %}
+
+    <div class="clap-area">
+      <button type="button" class="btn" onclick="saveBookmark()">しおりを挟む</button>
+      <button type="button" class="btn" onclick="sendClap('{{ novel.slug }}')" style="margin-left:8px;">
+        拍手する <span id="clapCount"></span>
+      </button>
+      <div id="bookmarkMsg" class="clap-msg"></div>
+      <div id="clapMsg" class="clap-msg"></div>
+    </div>
+
+    <footer class="novel-footer">
+      <a href="../main.html">&larr; 目次へ戻る</a>
+      <div style="display:flex; gap:16px;">
+        {% if novel.prev_file %}
+        <a href="./{{ novel.prev_file }}">&laquo; 前の話</a>
+        {% endif %}
+        {% if novel.next_file %}
+        <a href="./{{ novel.next_file }}">次の話 &raquo;</a>
+        {% endif %}
+      </div>
+    </footer>
+  </div>
+  <script src="../../js/main.js"></script>
+  <script src="../../js/counter.js"></script>
+</body>
+</html>

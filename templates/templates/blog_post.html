@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>{{ post.title }} | {{ config.site_title }}</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <h1 class="site-title"><a href="../index.html" style="border:none; color:inherit;">{{ config.site_title }}</a></h1>
+      <ul class="nav-menu">
+        <li><a href="../index.html">Home</a></li>
+      </ul>
+    </header>
+
+    <main class="box">
+      <div class="article-date">{{ post.date }}</div>
+      <h2 class="article-title" style="font-size:1.2rem; margin-bottom:20px;">{{ post.title }}</h2>
+      <div class="blog-content" style="font-size:0.95rem; line-height:1.9;">
+        {{ post.body_html | safe }}
+      </div>
+      <div style="margin-top:28px;">
+        <a href="../index.html">&larr; トップへ戻る</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">&copy; {{ config.site_title }}</footer>
+  </div>
+</body>
+</html>
